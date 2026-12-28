@@ -10,38 +10,6 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { RecruiterSnapshot } from './components/RecruiterSnapshot';
 import { ResumeSection } from './components/ResumeSection';
 import { SkillsAndProof } from './components/SkillsAndProof';
-import { CERTIFICATIONS, PROFILE, PROJECTS, SKILL_CATEGORIES } from './data/portfolioData';
-
-function generateResumeText(): string {
-  const skillsBlock = SKILL_CATEGORIES.map((s) => `${s.category}: ${s.items.join(', ')}`).join('\n');
-  const projectsBlock = PROJECTS.map(
-    (p) =>
-      `- ${p.title} (${p.contextBadge})\n  Technologies: ${p.technologies.join(', ')}\n${p.keyEngineeringWork.map((w) => `  * ${w}`).join('\n')}`
-  ).join('\n\n');
-  const certsBlock = CERTIFICATIONS.map((c) => `- ${c.title} | ${c.issuer} (${c.date})`).join('\n');
-
-  return `${PROFILE.name.toUpperCase()}
-${PROFILE.phone} | ${PROFILE.email}
-LinkedIn: ${PROFILE.links.linkedin}
-GitHub: ${PROFILE.links.github}
-GeeksforGeeks: ${PROFILE.links.geeksforgeeks}
-HackerRank: ${PROFILE.links.hackerrank}
-
-EDUCATION
-- ${PROFILE.education.degree} — ${PROFILE.education.college} (${PROFILE.education.duration}) | CGPA: ${PROFILE.education.cgpa}
-- ${PROFILE.education.intermediate}
-- ${PROFILE.education.school}
-
-TECHNICAL SKILLS
-${skillsBlock}
-
-PROJECTS & EXPERIENCE
-${projectsBlock}
-
-CERTIFICATIONS
-${certsBlock}
-`;
-}
 
 export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -68,16 +36,12 @@ export function App() {
   };
 
   const handleDownloadResume = () => {
-    const content = generateResumeText();
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Reddy_Akhil_Pavan_Kumar_Resume.txt';
+    link.href = '/Reddy_Akhil_Pavan_Kumar_Resume.pdf';
+    link.download = 'Reddy_Akhil_Pavan_Kumar_Resume.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    URL.revokeObjectURL(url);
   };
 
   return (
